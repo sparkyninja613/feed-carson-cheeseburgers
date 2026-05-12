@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feed Me Cheeseburgers</title>
+
+  <style>
+    body {
+      background: #ffd54f;
+      text-align: center;
+      font-family: Arial;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 48px;
+    }
+
+    #me {
+      width: 320px;
+      border-radius: 20px;
+      transition: 0.15s;
+      margin-top: 20px;
+    }
+
+    #burger {
+      width: 140px;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: 0.1s;
+    }
+
+    #counter {
+      font-size: 32px;
+      margin-top: 20px;
+    }
+
+    .flyingBurger {
+      position: absolute;
+      width: 80px;
+      pointer-events: none;
+      animation: fly 1s linear forwards;
+    }
+
+    @keyframes fly {
+      from {
+        transform: translateY(0px);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(-400px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>FEED ME CHEESEBURGERS</h1>
+
+<img id="me"
+src="YOUR_PHOTO_URL">
+
+<div id="counter">Burgers Fed: 0</div>
+
+<img id="burger"
+src="YOUR_BURGER_URL">
+
+<script>
+
+let count = 0;
+
+const burger = document.getElementById("burger");
+const counter = document.getElementById("counter");
+const me = document.getElementById("me");
+
+burger.onclick = () => {
+
+  count++;
+
+  counter.innerText =
+    "Burgers Fed: " + count;
+
+  me.style.transform =
+    "scale(1.08) rotate(2deg)";
+
+  setTimeout(() => {
+    me.style.transform = "scale(1)";
+  }, 120);
+
+  const flying =
+    document.createElement("img");
+
+  flying.src = burger.src;
+  flying.className = "flyingBurger";
+
+  flying.style.left =
+    Math.random() * window.innerWidth + "px";
+
+  flying.style.top =
+    (window.innerHeight - 200) + "px";
+
+  document.body.appendChild(flying);
+
+  setTimeout(() => {
+    flying.remove();
+  }, 1000);
+
+  if(count === 10){
+    alert("MORE BURGERS");
+  }
+
+  if(count === 25){
+    alert("CHEESEBURGER ASCENSION");
+  }
+
+  if(count === 50){
+    document.body.style.background = "#ff7043";
+  }
+};
+
+</script>
+
+</body>
+</html>
